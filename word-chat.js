@@ -11,9 +11,9 @@ const showWordChat = (() => {
       yes: "Richtig.",
       correction: "Richtig ist „{}“.",
       rounds: [
-        ["Als der Zug ausfiel, blieb Mara {} und suchte die nächste Verbindung.", "gelassen", ["gleichgültig", "ruhig", "unentschlossen"], 1, "Mara bleibt ruhig, obwohl ihr Plan durcheinandergerät. Sie nimmt die Sache gelassen."],
-        ["Auf dem Heimweg entschieden wir uns {}, noch im See schwimmen zu gehen.", "spontan", ["wie vereinbart", "aus Gewohnheit", "ohne vorherigen Plan"], 2, "Die Idee entsteht erst unterwegs. Eine spontane Entscheidung fasst man aus dem Moment heraus."],
-        ["Dein Vergleich ist {}. Er beschreibt genau, wie sich das anfühlt.", "treffend", ["genau passend", "sehr ausführlich", "leicht verständlich"], 0, "Ein treffender Vergleich bringt etwas auf den Punkt."],
+        ["Die Schule erneuert ihre Computer {}. Jeden Monat ist ein anderer Raum an der Reihe.", "sukzessiv", ["gleichzeitig", "nach und nach", "vorsorglich"], 1, "Sukzessiv bedeutet Schritt für Schritt. Hier werden die Computer Raum für Raum erneuert."],
+        ["Meine Gefühle vor dem Umzug sind {}. Ich freue mich auf die neue Stadt, aber der Abschied fällt mir schwer.", "ambivalent", ["besonders stark", "noch unklar", "zwiespältig"], 2, "Ambivalent sind die Gefühle, weil Vorfreude und Abschiedsschmerz gleichzeitig da sind."],
+        ["Die Kritik am Entwurf blieb {}. Niemand konnte sagen, was genau verbessert werden sollte.", "diffus", ["unklar und unbestimmt", "streng und direkt", "ausführlich begründet"], 0, "Diffus heißt hier, dass die Kritik vage bleibt. Es fehlt ein konkreter Punkt, an dem man ansetzen kann."],
       ]
     },
     en: {
