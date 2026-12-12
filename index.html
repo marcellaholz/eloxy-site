@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F6F3EC">
@@ -290,6 +291,30 @@ footer a:hover{color:#fff}
   .js .rv{opacity:1;transform:none;transition:none}
   .js .hero .up,.js .hero .up2,.js .hero .up3{animation:none}
 }
+/* The short word exercise uses the same book colours, type and controls as the landing page. */
+.word-start{display:none;align-items:center;gap:10px;margin-top:18px;padding:10px 18px;background:var(--ink);color:var(--white);border:0;border-radius:999px;font:600 15px/1.35 var(--sans);cursor:pointer}
+.js .word-start{display:inline-flex}
+.word-icon{display:inline-block;width:16px;height:20px;border:1.5px solid currentColor;border-left:4px double currentColor;border-radius:2px 4px 4px 2px;box-shadow:inset 0 -3px var(--ink),inset 0 -4px var(--pink)}
+.word-book{max-width:min(400px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--hair);border-left:5px solid var(--surface);border-radius:5px 16px 16px 5px;background:var(--paper);color:var(--text);box-shadow:3px 3px var(--white),4px 4px var(--hair),0 18px 64px rgba(18,27,69,.20);overflow:auto;overscroll-behavior:contain}
+.word-book::backdrop{background:rgba(18,27,69,.42)}
+.word-page{padding:20px clamp(18px,5vw,32px) 28px;text-align:left}
+.word-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font:600 14px/1.3 var(--sans)}
+.word-close{border:0;background:transparent;color:var(--ink);width:44px;height:44px;cursor:pointer;font:400 27px/1 var(--sans)}
+.word-book h2{font-size:clamp(29px,6vw,36px);line-height:1.08;margin:12px 0}
+.word-book p{margin:0 0 16px}
+.word-options{display:grid;gap:8px}
+.word-options button,.word-next{padding:10px 16px;min-height:44px;border:1px solid var(--hair);border-radius:14px;background:var(--white);color:var(--ink);text-align:left;font:600 16px/1.35 var(--sans);cursor:pointer}
+.word-options button:hover:enabled,.word-options button.correct{border-color:var(--ink)}
+.word-options button.correct{box-shadow:inset 3px 0 var(--pink)}
+.word-options button:disabled{opacity:1;cursor:default}
+.word-book .word-feedback:not(:empty){margin:14px 0;color:var(--text)}
+.word-feedback:empty{display:none}
+.word-next{background:var(--ink);color:var(--white);border-radius:999px}
+.word-lid{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .word-book[open] .word-lid{display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;background:var(--navy);color:var(--cream);border-left:5px solid var(--surface);font:700 40px/1 var(--serif);transform-origin:left center;animation:open-word-book .65s ease-in-out forwards}
+ @keyframes open-word-book{from{transform:perspective(750px) rotateY(0)}to{transform:perspective(750px) rotateY(-100deg);visibility:hidden}}
+}
 </style>
 </head>
 <body>
@@ -297,7 +322,7 @@ footer a:hover{color:#fff}
 <header class="nav" id="nav">
   <div class="bar">
     <a class="logo" href="./" aria-label="Eloxy"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-6 32 32)"><g fill="#121B45"><rect x="4" y="6" width="56" height="44" rx="10"/><path d="M17 48v12l14-12z"/></g><g fill="#fff"><circle cx="23" cy="24" r="4"/><circle cx="41" cy="24" r="4"/></g><path d="M21 34c5 7 17 7 22 0" fill="none" stroke="#F47CB4" stroke-width="4.5" stroke-linecap="round"/></g></svg><span>eloxy</span></a>
-    <ul class="links"><li><a href="#lernen" data-t="nav.learn">So lernst du</a></li><li><a href="#sprachen" data-t="nav.langs">Sprachen</a></li><li><a href="/support/" data-legal="support" data-t="lg.support">Support</a></li></ul>
+    <ul class="links"><li><a href="#lernen" data-t="nav.learn">So lernst du</a></li><li><a href="#sprachen" data-t="nav.langs">Sprachen</a></li><li><a href="/eloxy-site/support/" data-legal="support" data-t="lg.support">Support</a></li></ul>
     <div class="tools">
       <div class="lang" id="lang">
         <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langlist" data-t-aria="lang"><span class="cur">DE</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button>
@@ -307,7 +332,7 @@ footer a:hover{color:#fff}
       <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu" data-t-aria="menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14"/></svg></button>
     </div>
   </div>
-  <ul class="menu" id="menu"><li><a href="#lernen" data-t="nav.learn">So lernst du</a></li><li><a href="#sprachen" data-t="nav.langs">Sprachen</a></li><li><a href="/support/" data-legal="support" data-t="lg.support">Support</a></li><li><ul class="langs" id="menulangs"></ul></li><li><a class="menu-get" href="https://apps.apple.com/app/id6840984454" data-store data-t="cta">App laden</a></li></ul>
+  <ul class="menu" id="menu"><li><a href="#lernen" data-t="nav.learn">So lernst du</a></li><li><a href="#sprachen" data-t="nav.langs">Sprachen</a></li><li><a href="/eloxy-site/support/" data-legal="support" data-t="lg.support">Support</a></li><li><ul class="langs" id="menulangs"></ul></li><li><a class="menu-get" href="https://apps.apple.com/app/id6840984454" data-store data-t="cta">App laden</a></li></ul>
 </header>
 
 <main id="main">
@@ -316,6 +341,7 @@ footer a:hover{color:#fff}
     <p class="kicker up" data-t="hero.kicker">Wortschatz-App für iPhone</p>
     <h1 class="up" data-t="hero.h1">Erweitere deinen<br>Wortschatz<span class="dot">.</span></h1>
     <p class="lead up2" data-t="hero.lead">Neue Wörter, Redewendungen und Zitate zu den Themen, die dich interessieren.</p>
+    <button class="word-start" id="word-start" type="button" aria-haspopup="dialog" aria-controls="word-book"><span class="word-icon" aria-hidden="true"></span><span id="word-label">Jetzt ausprobieren</span></button>
     <div class="get up2">
       <div class="get-l">
         <a class="badge" href="https://apps.apple.com/app/id6840984454" data-store><img data-badge src="img/badges/app-store-de.svg" alt="Laden im App Store" data-t-alt="badge" width="156" height="52"></a>
@@ -434,22 +460,34 @@ footer a:hover{color:#fff}
 </div>
 
 <footer>
-  <nav aria-label="Rechtliches" data-t-aria="legal"><a href="/support/" data-legal="support" data-t="lg.support">Support</a><a href="/datenschutz/" data-legal="privacy" data-t="lg.privacy">Datenschutz</a><a href="/nutzungsbedingungen/" data-legal="terms" data-t="lg.terms">Nutzungsbedingungen</a><a href="/impressum/" data-legal="imprint" data-t="lg.imprint">Impressum</a></nav>
+  <nav aria-label="Rechtliches" data-t-aria="legal"><a href="/eloxy-site/support/" data-legal="support" data-t="lg.support">Support</a><a href="/eloxy-site/datenschutz/" data-legal="privacy" data-t="lg.privacy">Datenschutz</a><a href="/eloxy-site/nutzungsbedingungen/" data-legal="terms" data-t="lg.terms">Nutzungsbedingungen</a><a href="/eloxy-site/impressum/" data-legal="imprint" data-t="lg.imprint">Impressum</a></nav>
   <p>© 2026 TORCHTECHNOLOGY LTD · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
   <p class="fine" data-t="fine">App-Screens mit Beispieldaten. Fotos: Hauptlesesaal der Library of Congress, Washington, D.C., von <a href="https://www.loc.gov/pictures/item/2011635788/">Carol M. Highsmith</a> (Carol M. Highsmith Archive, Library of Congress) und <a href="https://commons.wikimedia.org/wiki/File:20171201SM007-Pano.jpg">Shawn Miller</a> (CC0).</p>
   <p class="fine" lang="en">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
 </footer>
 
+<dialog class="word-book" id="word-book" aria-labelledby="word-question">
+  <div class="word-page">
+    <div class="word-head"><span id="word-progress"></span><button class="word-close" type="button" id="word-close" aria-label="Schließen">×</button></div>
+    <h2 id="word-question" tabindex="-1"></h2>
+    <p id="word-example"></p>
+    <div class="word-options" id="word-options"></div>
+    <p class="word-feedback" id="word-feedback" role="status"></p>
+    <button class="word-next" id="word-next" type="button" hidden></button>
+  </div>
+  <div class="word-lid" aria-hidden="true"><span>eloxy<span class="dot">.</span></span></div>
+</dialog>
+<script src="word-book.js"></script>
 <script>
 var STORE='https://apps.apple.com/app/id6840984454';
 var LANGS=[['de','Deutsch'],['en','English'],['fr','Français'],['es','Español'],['it','Italiano']];
 // Legal and support pages: one source in Website/eloxy, copied next to this page by build.sh.
 var LEGAL={
-  de:{support:'/support/',privacy:'/datenschutz/',terms:'/nutzungsbedingungen/',imprint:'/impressum/'},
-  en:{support:'/en/',privacy:'/en/privacy/',terms:'/en/terms/',imprint:'/en/legal/'},
-  fr:{support:'/fr/',privacy:'/fr/confidentialite/',terms:'/fr/conditions/',imprint:'/fr/mentions-legales/'},
-  es:{support:'/es/',privacy:'/es/privacidad/',terms:'/es/condiciones/',imprint:'/es/aviso-legal/'},
-  it:{support:'/it/',privacy:'/it/privacy/',terms:'/it/condizioni/',imprint:'/it/note-legali/'}
+  de:{support:'/eloxy-site/support/',privacy:'/eloxy-site/datenschutz/',terms:'/eloxy-site/nutzungsbedingungen/',imprint:'/eloxy-site/impressum/'},
+  en:{support:'/eloxy-site/en/',privacy:'/eloxy-site/en/privacy/',terms:'/eloxy-site/en/terms/',imprint:'/eloxy-site/en/legal/'},
+  fr:{support:'/eloxy-site/fr/',privacy:'/eloxy-site/fr/confidentialite/',terms:'/eloxy-site/fr/conditions/',imprint:'/eloxy-site/fr/mentions-legales/'},
+  es:{support:'/eloxy-site/es/',privacy:'/eloxy-site/es/privacidad/',terms:'/eloxy-site/es/condiciones/',imprint:'/eloxy-site/es/aviso-legal/'},
+  it:{support:'/eloxy-site/it/',privacy:'/eloxy-site/it/privacy/',terms:'/eloxy-site/it/condizioni/',imprint:'/eloxy-site/it/note-legali/'}
 };
 // German stays in the HTML. Every other language is written for its readers, in the voice of the store listing.
 var T={
@@ -558,6 +596,7 @@ var root=document.documentElement,lang='de';
 function tr(k,fallback){return lang==='de'?fallback:(T[lang][k]!==undefined?T[lang][k]:fallback);}
 function setLang(l){
   lang=l;root.lang=l;
+  setWordBookLanguage(l);
   document.querySelectorAll('[data-t]').forEach(function(el){
     if(el.dataset.de===undefined)el.dataset.de=el.innerHTML;
     el.innerHTML=tr(el.dataset.t,el.dataset.de);
