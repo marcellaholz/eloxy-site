@@ -106,6 +106,10 @@ p{margin:0}
 .hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:880px;padding:0 var(--gutter)}
 .hero .kicker{margin-bottom:12px}
 .hero .lead{max-width:30em;margin-top:14px}
+.hero-try{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:16px;padding:8px 22px;border:1px solid var(--hair);border-radius:999px;background:var(--white);color:var(--ink);font:600 17px/1.35 var(--sans);text-decoration:none}
+.hero-try[hidden]{display:none}
+.hero-try:hover,.hero-try:focus-visible{border-color:var(--pink-ink)}
+.try-arrow{color:var(--pink-ink)}
 .phones{position:relative;z-index:1;flex:1 0 210px;width:100%;margin-top:26px}
 .phones .phone{position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%)}
 .phones .main{width:min(64vw,268px)}
@@ -293,7 +297,7 @@ footer a:hover{color:#fff}
   .js .hero .up,.js .hero .up2,.js .hero .up3{animation:none}
 }
 /* Keep the exercise together as a distinct panel. Both bubbles share the same grid track size. */
-.word-chat{width:min(100%,36rem);margin:26px auto 8px;padding:clamp(12px,3vw,24px);text-align:left;background:rgba(196,204,234,.25);border:1px solid var(--hair);border-radius:24px;scroll-margin-top:calc(var(--bar) + 10px)}
+.word-chat{width:min(calc(100% - 2 * var(--gutter)),36rem);margin:clamp(32px,6vw,72px) auto 8px;padding:clamp(12px,3vw,24px);text-align:left;background:rgba(196,204,234,.25);border:1px solid var(--hair);border-radius:24px;scroll-margin-top:calc(var(--bar) + 10px)}
 .chat-surface{display:grid;align-items:center;isolation:isolate;perspective:1100px}
 .chat-pair,.chat-cover{grid-area:1/1}
 .chat-pair{display:grid;grid-template-rows:repeat(2,1fr);gap:20px;perspective:1000px}
@@ -372,29 +376,6 @@ footer a:hover{color:#fff}
     <p class="kicker up" data-t="hero.kicker">Wortschatz-App für iPhone</p>
     <h1 class="up" data-t="hero.h1">Erweitere deinen<br>Wortschatz<span class="dot">.</span></h1>
     <p class="lead up2" data-t="hero.lead">Neue Wörter, Redewendungen und Zitate zu den Themen, die dich interessieren.</p>
-    <section class="word-chat" id="wortprobe" aria-labelledby="chat-prompt" hidden>
-      <div class="chat-surface">
-        <div class="chat-pair">
-          <div class="chat-question">
-            <div class="chat-byline"><span id="chat-topic"></span><span id="chat-count"></span></div>
-            <h2 id="chat-prompt" tabindex="-1"></h2>
-          </div>
-          <div class="chat-response" role="group" aria-labelledby="chat-instruction">
-            <p class="chat-instruction" id="chat-instruction"></p>
-            <div class="chat-replies" id="chat-replies"></div>
-          </div>
-        </div>
-        <div class="chat-cover" hidden>
-          <span class="chat-brand" aria-hidden="true">eloxy<span class="dot">.</span></span>
-          <h2 id="chat-summary" tabindex="-1"></h2>
-          <ul class="chat-words"></ul>
-        </div>
-      </div>
-      <div class="chat-answer">
-        <p class="chat-feedback" id="chat-feedback" role="status"></p>
-        <button type="button" class="chat-next" id="chat-next" hidden></button>
-      </div>
-    </section>
     <div class="get up2">
       <div class="get-l">
         <a class="badge" href="https://apps.apple.com/app/id6840984454" data-store><img data-badge src="img/badges/app-store-de.svg" alt="Laden im App Store" data-t-alt="badge" width="156" height="52"></a>
@@ -404,12 +385,37 @@ footer a:hover{color:#fff}
     </div>
     <p class="trust up2" data-t="trust">Kostenlos, ohne Werbung, ohne Konto.</p>
     <p class="droid" data-t="droid">Eloxy gibt es derzeit für iPhone.</p>
+    <a class="hero-try" href="#wortprobe" hidden><span data-t="hero.try">Probiere es aus</span><span class="try-arrow" aria-hidden="true">↓</span></a>
   </div>
   <div class="phones" aria-hidden="true">
     <div class="photo"><picture><source media="(min-width:600px)" srcset="img/saal-weit.webp"><img src="img/saal.webp" alt="" width="1100" height="1010" fetchpriority="high"></picture></div>
     <div class="phone side l up3"><div class="glass"><img data-shot="kontext" src="img/app/de/kontext.webp" alt="" width="640" height="1391"></div></div>
     <div class="phone main up3"><div class="glass"><img data-shot="heute" src="img/app/de/heute.webp" alt="" width="640" height="1391" fetchpriority="high"></div></div>
     <div class="phone side r up3"><div class="glass"><img data-shot="zitat" src="img/app/de/zitat.webp" alt="" width="640" height="1391"></div></div>
+  </div>
+</section>
+
+<section class="word-chat" id="wortprobe" aria-labelledby="chat-prompt" tabindex="-1" hidden>
+  <div class="chat-surface">
+    <div class="chat-pair">
+      <div class="chat-question">
+        <div class="chat-byline"><span id="chat-topic"></span><span id="chat-count"></span></div>
+        <h2 id="chat-prompt" tabindex="-1"></h2>
+      </div>
+      <div class="chat-response" role="group" aria-labelledby="chat-instruction">
+        <p class="chat-instruction" id="chat-instruction"></p>
+        <div class="chat-replies" id="chat-replies"></div>
+      </div>
+    </div>
+    <div class="chat-cover" hidden>
+      <span class="chat-brand" aria-hidden="true">eloxy<span class="dot">.</span></span>
+      <h2 id="chat-summary" tabindex="-1"></h2>
+      <ul class="chat-words"></ul>
+    </div>
+  </div>
+  <div class="chat-answer">
+    <p class="chat-feedback" id="chat-feedback" role="status"></p>
+    <button type="button" class="chat-next" id="chat-next" hidden></button>
   </div>
 </section>
 
@@ -543,6 +549,7 @@ en:{
   desc:'Grow your vocabulary with Eloxy: more than 11,000 words per language across 28 topics, plus idioms and quotes. Free, with no ads and no account.',
   skip:'Skip to content',lang:'Language',menu:'Menu',legal:'Legal','nav.learn':'How it works','nav.langs':'Languages',cta:'Get the app',
   'hero.kicker':'Vocabulary app for iPhone','hero.h1':'Grow your<br>vocabulary<span class="dot">.</span>',
+  'hero.try':'Try it out',
   'hero.lead':'New words, idioms and quotes on the topics you care about.',
   badge:'Download on the App Store',scan1:'Scan with your iPhone',scan2:'to get Eloxy',trust:'Free, with no ads and no account.',
   droid:'Eloxy is currently available for iPhone.',
@@ -568,6 +575,7 @@ fr:{
   desc:'Enrichis ton vocabulaire avec Eloxy : plus de 11 000 mots par langue dans 28 thèmes, des expressions et des citations. Gratuit, sans publicité, sans compte.',
   skip:'Aller au contenu',lang:'Langue',menu:'Menu',legal:'Informations légales','nav.learn':'Comment ça marche','nav.langs':'Langues',cta:'Télécharger',
   'hero.kicker':'L’app de vocabulaire pour iPhone','hero.h1':'Enrichis ton<br>vocabulaire<span class="dot">.</span>',
+  'hero.try':'Essayer',
   'hero.lead':'De nouveaux mots, des expressions et des citations sur les thèmes qui te passionnent.',
   badge:'Télécharger dans l’App Store',scan1:'Scanne avec ton iPhone',scan2:'pour télécharger Eloxy',trust:'Gratuit, sans publicité, sans compte.',
   droid:'Eloxy est disponible pour l’instant sur iPhone.',
@@ -593,6 +601,7 @@ es:{
   desc:'Amplía tu vocabulario con Eloxy: más de 11.000 palabras por idioma en 28 temas, además de expresiones y citas. Gratis, sin anuncios y sin cuenta.',
   skip:'Ir al contenido',lang:'Idioma',menu:'Menú',legal:'Información legal','nav.learn':'Cómo funciona','nav.langs':'Idiomas',cta:'Descargar',
   'hero.kicker':'La app de vocabulario para iPhone','hero.h1':'Amplía tu<br>vocabulario<span class="dot">.</span>',
+  'hero.try':'Pruébalo',
   'hero.lead':'Palabras nuevas, expresiones y citas sobre los temas que te interesan.',
   badge:'Descargar en el App Store',scan1:'Escanea con tu iPhone',scan2:'para descargar Eloxy',trust:'Gratis, sin anuncios y sin cuenta.',
   droid:'Por ahora, Eloxy está disponible para iPhone.',
@@ -618,6 +627,7 @@ it:{
   desc:'Arricchisci il tuo vocabolario con Eloxy: oltre 11.000 parole per lingua in 28 argomenti, con modi di dire e citazioni. Gratis, senza pubblicità e senza account.',
   skip:'Vai al contenuto',lang:'Lingua',menu:'Menu',legal:'Note legali','nav.learn':'Come funziona','nav.langs':'Lingue',cta:'Scarica l’app',
   'hero.kicker':'L’app di vocabolario per iPhone','hero.h1':'Arricchisci il tuo<br>vocabolario<span class="dot">.</span>',
+  'hero.try':'Prova tu',
   'hero.lead':'Parole nuove, modi di dire e citazioni sugli argomenti che ti appassionano.',
   badge:'Scarica su App Store',scan1:'Inquadra con il tuo iPhone',scan2:'per scaricare Eloxy',trust:'Gratis, senza pubblicità e senza account.',
   droid:'Per ora Eloxy è disponibile per iPhone.',
@@ -644,6 +654,7 @@ function tr(k,fallback){return lang==='de'?fallback:(T[lang][k]!==undefined?T[la
 function setLang(l){
   lang=l;root.lang=l;
   showWordChat(l);
+  document.querySelector('.hero-try').hidden=false;
   document.querySelectorAll('[data-t]').forEach(function(el){
     if(el.dataset.de===undefined)el.dataset.de=el.innerHTML;
     el.innerHTML=tr(el.dataset.t,el.dataset.de);
@@ -809,7 +820,8 @@ if('IntersectionObserver' in window){
   function getPoints(){bar.classList.toggle('show',seen.size===0&&!staged);dock.classList.toggle('show',seen.size===0&&!staged);nav.classList.toggle('staged',staged);}
   new IntersectionObserver(function(es){staged=es[0].isIntersecting;getPoints();},{rootMargin:'-50% 0px -50% 0px'}).observe(stage);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target);});getPoints();});
-  document.querySelectorAll('main .badge').forEach(function(b){io.observe(b);});
+  // Keep the floating download controls clear of the exercise and its answers.
+  document.querySelectorAll('main .badge, #wortprobe').forEach(function(b){io.observe(b);});
 }else{
   document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
 }
