@@ -91,10 +91,10 @@ p{margin:0}
 .nav.staged .cta{display:inline-flex}
 .menu{display:none;max-height:calc(100vh - var(--bar));max-height:calc(100svh - var(--bar));overflow-y:auto;margin:0;padding:0 var(--gutter) 18px;list-style:none}
 .nav.open .menu{display:block}
-.menu>li>a:not(.menu-get){display:block;padding:13px 0;border-top:1px solid var(--hair);color:var(--ink);font-size:17px;line-height:24px;text-decoration:none}
+.menu>li>a:not(.menu-get){display:block;padding:13px 0;border-top:1px solid var(--hair);color:var(--ink);font:600 20px/24px var(--serif);text-decoration:none}
 .menu>li:first-child>a{border-top:0}
 .menu .langs{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin:0;padding:10px 0;border-top:1px solid var(--hair);list-style:none}
-.menu .langs button{padding:11px 0;border-radius:0}
+.menu .langs button{padding:11px 0;border-radius:0;font:500 17px/22px var(--serif)}
 .menu .langs button[aria-current=true]:after{margin-right:4px}
 .menu-get{display:flex;height:50px;margin-top:8px;font-size:16px}
 
@@ -138,17 +138,20 @@ p{margin:0}
 /* Scroll stage: the phone stays, screen and copy change per chapter. On a phone the frame runs off the bottom on purpose;
    the top of each app screen holds what matters. */
 .stage{position:relative;height:400vh;height:400svh;background:var(--navy);color:var(--cream)}
-.pin{position:sticky;top:0;overflow:hidden;height:100vh;height:100lvh;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--bar) + 14px + env(safe-area-inset-top))}
+.pin{touch-action:pan-y pinch-zoom;position:sticky;top:0;overflow:hidden;height:100vh;height:100lvh;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--bar) + 14px + env(safe-area-inset-top))}
 .pin:after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,rgba(18,27,69,0),var(--navy));pointer-events:none}
-.copy{position:relative;z-index:2;flex:none;display:grid;width:100%;max-width:640px;padding:20px var(--gutter) 22px}
-.ch{grid-area:1/1;min-width:0;opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+.copy{position:relative;z-index:2;flex:none;display:grid;width:100%;max-width:640px;padding:0 var(--gutter) 22px}
+.ch{grid-area:2/1;min-width:0;opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
 .ch.on{opacity:1;transform:none;pointer-events:auto}
 .ch h2{font-size:clamp(28px,7.8vw,52px);line-height:1.08;color:var(--cream)}
 .ch .kicker{margin-bottom:8px;color:var(--lav)}
 .ch .lead{font-size:15px;line-height:1.45;margin-top:10px;color:var(--soft)}
-.bars{position:absolute;top:0;left:var(--gutter);display:flex;gap:6px}
-.bars i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);transition:background .3s ease}
-.bars i.on{background:var(--pink)}
+.bars{display:flex;align-items:center;gap:2px;grid-area:1/1;margin:0 0 4px -11px}
+.bars button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.bars button:after{content:"";width:9px;height:9px;border-radius:999px;background:var(--soft);transition:width .2s var(--ease),background .2s}
+.bars button[aria-current=true]:after{width:24px;background:var(--pink)}
+.bars button:hover:after{background:var(--white)}
+.bars button[aria-current=true]:hover:after{background:var(--pink)}
 .stage .phone{position:relative;z-index:1;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px rgba(3,6,24,.55)}
 .shot{opacity:0;transition:opacity .45s ease}
 .shot.on{opacity:1}
@@ -252,13 +255,11 @@ footer a:hover{color:#fff}
   .phones .side.r{transform:translateX(calc(-50% + 92%)) translateY(72px)}
   .pin{flex-direction:row;justify-content:center;align-items:center;gap:clamp(64px,9vw,160px);padding:var(--bar) 40px 0}
   .pin:after{display:none}
-  .copy{flex:0 1 480px;display:block;height:min(380px,calc(100vh - var(--bar)));padding:0}
-  .ch{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% + 14px))}
-  .ch.on{transform:translateY(-50%)}
+  .copy{flex:0 1 480px;padding:0}
   .ch h2{font-size:clamp(34px,4.2vw,60px);font-size:clamp(34px,min(4.2vw,8.4svh),60px)}
   .ch .kicker{margin-bottom:14px}
   .ch .lead{font-size:clamp(17px,1.5vw,20px);margin-top:18px}
-  .bars{top:0;left:0}
+  .bars{margin-bottom:18px}
   .stage .phone{width:auto;height:min(calc(100vh - var(--bar) - 80px),820px)}
   .stage .phone .glass{height:100%}
   .grid{grid-template-columns:repeat(4,1fr);margin-top:52px;text-align:center}
@@ -287,7 +288,7 @@ footer a:hover{color:#fff}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ch,.shot,.getbar,.dock,.nav,.lang ul{transition:none}
+  .bars button:after,.ch,.shot,.getbar,.dock,.nav,.lang ul{transition:none}
   .js .rv{opacity:1;transform:none;transition:none}
   .js .hero .up,.js .hero .up2,.js .hero .up3{animation:none}
 }
@@ -370,25 +371,30 @@ footer a:hover{color:#fff}
   <span class="mark" id="lernen" style="top:0"></span>
   <div class="pin">
     <div class="copy">
-      <div class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      <div class="ch on">
+      <div class="bars">
+        <button type="button" aria-controls="chapter-1" aria-labelledby="chapter-title-1" aria-current="true"></button>
+        <button type="button" aria-controls="chapter-2" aria-labelledby="chapter-title-2"></button>
+        <button type="button" aria-controls="chapter-3" aria-labelledby="chapter-title-3"></button>
+        <button type="button" aria-controls="chapter-4" aria-labelledby="chapter-title-4"></button>
+      </div>
+      <div class="ch on" id="chapter-1">
         <p class="kicker" data-t="c1.k">Fünf Übungen</p>
-        <h2 data-t="c1.h">Wörter im Kontext verstehen.</h2>
+        <h2 id="chapter-title-1" data-t="c1.h">Wörter im Kontext verstehen.</h2>
         <p class="lead" data-t="c1.p">Lies den Satz und erschließe dir die Bedeutung. Danach setzt du das Wort ein, unterscheidest es von ähnlichen und baust es in einen eigenen Satz.</p>
       </div>
-      <div class="ch">
+      <div class="ch" id="chapter-2">
         <p class="kicker" data-t="c2.k">Zitate</p>
-        <h2 data-t="c2.h">Ein Zitat für den richtigen Moment.</h2>
+        <h2 id="chapter-title-2" data-t="c2.h">Ein Zitat für den richtigen Moment.</h2>
         <p class="lead" data-t="c2.p">Entdecke, wer es gesagt hat, woher es stammt und wann es passt. Jedes Zitat mit Werk und Beleg.</p>
       </div>
-      <div class="ch">
+      <div class="ch" id="chapter-3">
         <p class="kicker" data-t="c3.k">28 Themen</p>
-        <h2 data-t="c3.h">Was interessiert dich?</h2>
+        <h2 id="chapter-title-3" data-t="c3.h">Was interessiert dich?</h2>
         <p class="lead" data-t="c3.p">Wähle für jede Sprache bis zu drei Themen, von Recht über Wirtschaft bis Philosophie. Dazu Redewendungen und Zitate, wenn du magst.</p>
       </div>
-      <div class="ch">
+      <div class="ch" id="chapter-4">
         <p class="kicker" data-t="c4.k">Dein Regal</p>
-        <h2 data-t="c4.h">So wächst dein Wortschatz.</h2>
+        <h2 id="chapter-title-4" data-t="c4.h">So wächst dein Wortschatz.</h2>
         <p class="lead" data-t="c4.p">Eloxy wiederholt jedes Wort, kurz bevor du es vergessen würdest. Jedes abgeschlossene Kapitel wird ein Buch in deinem Regal.</p>
       </div>
     </div>
@@ -648,18 +654,102 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);langMenu
 addEventListener('scroll',navSolid,{passive:true});
 navSolid();
 
-// Scroll stage: the scroll position picks the chapter.
-var stage=document.getElementById('stage'),cur=0,ticking=false;
-var chs=stage.querySelectorAll('.ch'),shots=stage.querySelectorAll('.shot'),bars=stage.querySelectorAll('.bars i');
-function chapter(){
-  ticking=false;
-  var r=stage.getBoundingClientRect(),run=r.height-innerHeight;
-  var i=Math.floor(Math.max(0,Math.min(.999,-r.top/run))*chs.length);
-  if(i===cur)return;
-  cur=i;
-  [chs,shots,bars].forEach(function(list){list.forEach(function(el,n){el.classList.toggle('on',n===i);});});
-}
-addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(chapter);}},{passive:true});
+// Scroll, chapter buttons and swipes share a single position in the sticky section.
+var stage = document.getElementById('stage');
+(function () {
+  const panel = stage.querySelector('.pin');
+  const chapters = [...stage.querySelectorAll('.ch')];
+  const shots = stage.querySelectorAll('.shot');
+  const buttons = [...stage.querySelectorAll('.bars button')];
+  let current = -1;
+  let frame = 0;
+
+  function travel() {
+    return Math.max(1, stage.offsetHeight - panel.offsetHeight);
+  }
+
+  function syncChapter() {
+    frame = 0;
+    const progress = -stage.getBoundingClientRect().top / travel();
+    const index = Math.max(0, Math.min(chapters.length - 1, Math.floor(progress * chapters.length)));
+    if (index === current) return;
+    current = index;
+    chapters.forEach((chapter, i) => {
+      const active = i === current;
+      chapter.classList.toggle('on', active);
+      chapter.setAttribute('aria-hidden', String(!active));
+      shots[i].classList.toggle('on', active);
+      shots[i].setAttribute('aria-hidden', String(!active));
+      buttons[i].setAttribute('aria-current', String(active));
+    });
+  }
+
+  function goTo(index) {
+    if (index === current || !buttons[index]) return;
+    const top = window.scrollY + stage.getBoundingClientRect().top;
+    // Land inside the scroll interval so rounding at a boundary cannot flip the page back.
+    window.scrollTo({top: top + travel() * (index + 0.5) / chapters.length, behavior: 'instant'});
+    syncChapter();
+  }
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => goTo(index));
+    button.addEventListener('keydown', event => {
+      const offset = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+      if (!offset) return;
+      event.preventDefault();
+      const target = Math.max(0, Math.min(buttons.length - 1, index + offset));
+      goTo(target);
+      buttons[target].focus({preventScroll: true});
+    });
+  });
+
+  let start = null;
+  panel.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) {
+      start = null;
+      return;
+    }
+    start = {id: event.pointerId, x: event.clientX, y: event.clientY};
+  });
+  panel.addEventListener('pointercancel', () => { start = null; });
+  panel.addEventListener('pointerup', event => {
+    if (!start || event.pointerId !== start.id) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      goTo(current + (dx < 0 ? 1 : -1));
+    }
+  });
+  panel.querySelectorAll('img').forEach(image => { image.draggable = false; });
+
+  // Trackpads send a stream of wheel events, including momentum after the fingers lift.
+  let wheelDistance = 0;
+  let wheelTurned = false;
+  let wheelEnd;
+  panel.addEventListener('wheel', event => {
+    if (event.ctrlKey || !event.deltaX || Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.4) return;
+    if (event.cancelable) event.preventDefault();
+    clearTimeout(wheelEnd);
+    wheelEnd = setTimeout(() => { wheelDistance = 0; wheelTurned = false; }, 180);
+    if (wheelTurned) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? panel.clientWidth : 1;
+    wheelDistance += event.deltaX * unit;
+    if (Math.abs(wheelDistance) >= 44) {
+      goTo(current + Math.sign(wheelDistance));
+      wheelTurned = true;
+    }
+  }, {passive: false});
+
+  function scheduleSync() {
+    if (!frame) frame = requestAnimationFrame(syncChapter);
+  }
+  window.addEventListener('scroll', scheduleSync, {passive: true});
+  window.addEventListener('resize', scheduleSync);
+  window.addEventListener('pageshow', scheduleSync);
+  syncChapter();
+})();
 
 // Campaign tag from ads (?ct=…): App Store links carry pt + ct, so App Store Connect counts downloads per campaign.
 (function(){
