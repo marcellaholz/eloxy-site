@@ -81,6 +81,7 @@ const showWordChat = (() => {
   const chat = document.getElementById('wortprobe');
   const prompt = document.getElementById('chat-prompt');
   const replies = document.getElementById('chat-replies');
+  const answerBox = document.getElementById('chat-answer-box');
   const feedback = document.getElementById('chat-feedback');
   const next = document.getElementById('chat-next');
   const pair = chat.querySelector('.chat-pair');
@@ -110,7 +111,9 @@ const showWordChat = (() => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'chat-reply';
-      button.textContent = meaning;
+      const label = document.createElement('span');
+      label.textContent = meaning;
+      button.append(answerBox.content.cloneNode(true), label);
       button.onclick = event => {
         for (const reply of replies.children) reply.disabled = true;
         replies.children[correct].classList.add('correct');
@@ -141,13 +144,13 @@ const showWordChat = (() => {
       cover.hidden = false;
       chat.setAttribute('aria-labelledby', 'chat-summary');
       chat.classList.add('chat-finished');
-      summary.focus();
+      summary.focus({preventScroll: true});
       return;
     } else {
       index += 1;
     }
     render();
-    prompt.focus();
+    prompt.focus({preventScroll: true});
   };
 
   return language => {

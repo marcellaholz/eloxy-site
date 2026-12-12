@@ -107,7 +107,7 @@ p{margin:0}
 .hero .lead{max-width:30em;margin-top:14px}
 .hero-try{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:16px;padding:8px 22px;border:1px solid var(--hair);border-radius:999px;background:var(--white);color:var(--ink);font:600 17px/1.35 var(--sans);text-decoration:none}
 .hero-try[hidden]{display:none}
-.hero-try:hover,.hero-try:focus-visible{border-color:var(--pink-ink)}
+.hero-try:hover,.hero-try:focus-visible{border-color:var(--ink)}
 .try-arrow{color:var(--pink-ink)}
 .phones{position:relative;z-index:1;flex:1 0 210px;width:100%;margin-top:26px}
 .phones .phone{position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%)}
@@ -115,7 +115,7 @@ p{margin:0}
 .phones .side{display:none}
 
 /* Phone frame, drawn in CSS: bezel, screen, Dynamic Island. Screens are raw captures from the app's UI test. */
-.phone{width:min(66vw,44svh,330px);padding:2.6%;background:#06070B;border-radius:14.5%/6.7%;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 0 2px rgba(18,27,69,.5),0 34px 70px rgba(18,27,69,.32)}
+.phone{width:min(66vw,44svh,330px);padding:4px;background:#06070B;border-radius:14.5%/6.7%;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 0 2px rgba(18,27,69,.5),0 34px 70px rgba(18,27,69,.32)}
 .glass{position:relative;aspect-ratio:1320/2868;border-radius:12.6%/5.8%;overflow:hidden;background:var(--surface)}
 .glass:after{content:"";position:absolute;z-index:3;top:1.15%;left:50%;transform:translateX(-50%);width:30%;height:3.2%;border-radius:999px;background:#000}
 .glass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -138,12 +138,10 @@ p{margin:0}
 .num{font-size:clamp(30px,8.4vw,64px);line-height:1}
 .facts p{font-size:13px;line-height:1.35;color:var(--muted);margin-top:10px;hyphens:manual;-webkit-hyphens:manual}
 
-/* Scroll stage: the phone stays, screen and copy change per chapter. On a phone the frame runs off the bottom on purpose;
-   the top of each app screen holds what matters. */
-.stage{position:relative;height:400vh;height:400svh;background:var(--navy);color:var(--cream)}
-.pin{touch-action:pan-y pinch-zoom;position:sticky;top:0;overflow:hidden;height:100vh;height:100lvh;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--bar) + 14px + env(safe-area-inset-top))}
-.pin:after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,rgba(18,27,69,0),var(--navy));pointer-events:none}
-.copy{position:relative;z-index:2;flex:none;display:grid;width:100%;max-width:640px;padding:0 var(--gutter) 22px}
+/* Chapter changes happen in place. The section scrolls with the rest of the page. */
+.stage{overflow:clip;background:var(--navy);color:var(--cream)}
+.chapter-layout{touch-action:pan-y pinch-zoom;display:grid;justify-items:center;align-items:center;gap:24px;max-width:1120px;margin:auto;padding:clamp(24px,5vw,64px) var(--gutter)}
+.copy{display:grid;width:100%;min-width:0;max-width:36rem}
 .ch{grid-area:2/1;min-width:0;opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
 .ch.on{opacity:1;transform:none;pointer-events:auto}
 .ch h2{font-size:clamp(28px,7.8vw,52px);line-height:1.08;color:var(--cream)}
@@ -155,10 +153,13 @@ p{margin:0}
 .bars button[aria-current=true]:after{width:24px;background:var(--pink)}
 .bars button:hover:after{background:var(--white)}
 .bars button[aria-current=true]:hover:after{background:var(--pink)}
-.stage .phone{position:relative;z-index:1;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px rgba(3,6,24,.55)}
+.stage .phone{width:clamp(152px,min(58vw,38svh),250px);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px rgba(3,6,24,.55)}
 .shot{opacity:0;transition:opacity .45s ease}
 .shot.on{opacity:1}
-.mark{position:absolute;left:0}
+@media (min-width:680px){
+  .chapter-layout{grid-template-columns:minmax(0,480px) auto;justify-content:center;gap:clamp(32px,7vw,100px)}
+  .stage .phone{width:clamp(150px,min(26vw,35svh),300px)}
+}
 
 /* Five languages: typography only, each name in its own language. */
 .langs-band{padding:88px 0 96px;text-align:center}
@@ -256,15 +257,10 @@ footer a:hover{color:#fff}
   .phones .side{width:clamp(210px,18vw,268px)}
   .phones .side.l{transform:translateX(calc(-50% - 92%)) translateY(72px)}
   .phones .side.r{transform:translateX(calc(-50% + 92%)) translateY(72px)}
-  .pin{flex-direction:row;justify-content:center;align-items:center;gap:clamp(64px,9vw,160px);padding:var(--bar) 40px 0}
-  .pin:after{display:none}
-  .copy{flex:0 1 480px;padding:0}
   .ch h2{font-size:clamp(34px,4.2vw,60px);font-size:clamp(34px,min(4.2vw,8.4svh),60px)}
   .ch .kicker{margin-bottom:14px}
   .ch .lead{font-size:clamp(17px,1.5vw,20px);margin-top:18px}
   .bars{margin-bottom:18px}
-  .stage .phone{width:auto;height:min(calc(100vh - var(--bar) - 80px),820px)}
-  .stage .phone .glass{height:100%}
   .grid{grid-template-columns:repeat(4,1fr);margin-top:52px;text-align:center}
   .tile{display:block;padding:30px 24px}
   .tile svg{display:block;width:30px;height:30px;margin:0 auto 18px}
@@ -273,11 +269,12 @@ footer a:hover{color:#fff}
   footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 }
 
-/* Phones held sideways: little height, so the hero phones shrink and the stage phone still fits. */
+/* Phones held sideways: little height, so the hero phones shrink. */
 @media (orientation:landscape) and (max-height:500px){
   .phones .side{display:none}
   .phones .main{width:min(28vw,200px)}
-  .stage .phone{height:calc(100vh - var(--bar) - 24px)}
+  .chapter-layout{padding-block:14px}
+  .stage .phone{width:clamp(100px,32svh,148px)}
 }
 
 @media (hover:hover) and (pointer:fine) and (min-width:900px){
@@ -295,11 +292,11 @@ footer a:hover{color:#fff}
   .js .rv{opacity:1;transform:none;transition:none}
   .js .hero .up,.js .hero .up2,.js .hero .up3{animation:none}
 }
-/* Keep the exercise together as a distinct panel. Both bubbles share the same grid track size. */
-.word-chat{width:min(calc(100% - 2 * var(--gutter)),36rem);margin:clamp(32px,6vw,72px) auto 8px;padding:clamp(12px,3vw,24px);text-align:left;background:rgba(196,204,234,.25);border:1px solid var(--hair);border-radius:24px}
-.chat-surface{display:grid;align-items:center;isolation:isolate;perspective:1100px}
+/* Equal-height speech bubbles on the paper background. */
+.word-chat{width:min(calc(100% - 2 * var(--gutter)),33rem);margin:clamp(32px,6vw,72px) auto 8px;text-align:left}
+.chat-surface{display:grid;align-items:center;isolation:isolate}
 .chat-pair,.chat-cover{grid-area:1/1}
-.chat-pair{display:grid;grid-template-rows:repeat(2,1fr);gap:20px;perspective:1000px}
+.chat-pair{display:grid;grid-template-rows:repeat(2,1fr);gap:20px}
 .chat-question,.chat-response{--bubble:var(--navy);position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:14px clamp(14px,3vw,20px);border-radius:24px;background:var(--bubble)}
 .chat-question{margin-right:12px;color:var(--cream)}
 .chat-response{--bubble:var(--white);margin-left:12px;color:var(--ink)}
@@ -312,21 +309,26 @@ footer a:hover{color:#fff}
 .chat-instruction{margin-bottom:5px;font:600 14px/1.3 var(--sans);color:var(--text)}
 .chat-replies{display:grid}
 .chat-reply,.chat-next{min-height:44px;font:500 16px/1.3 var(--sans);cursor:pointer}
-.chat-reply{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--hair);background:transparent;color:var(--ink);padding:7px 3px;text-align:left}
+.chat-reply{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--hair);background:transparent;color:var(--ink);padding:7px 3px;text-align:left}
 .chat-reply:last-child{border-bottom:0}
-.chat-reply::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid var(--muted);border-radius:50%}
 .chat-reply:enabled:hover{background:var(--paper)}
 .chat-reply:disabled{opacity:1;color:var(--ink);cursor:default}
-.chat-reply.correct{font-weight:700}
-.chat-reply.correct::before{content:"✓";display:grid;place-items:center;background:var(--ink);color:var(--white);border-color:var(--ink);font:700 12px/1 var(--sans)}
-.chat-reply.incorrect::before{content:"×";display:grid;place-items:center;color:var(--pink-ink);border-color:var(--pink-ink);font-weight:700}
+.answer-box{display:block;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.5}
+.answer-box path{display:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.correct .answer-box rect{fill:var(--ink);stroke:var(--ink)}
+.correct .answer-check{display:block;stroke:var(--white)}
+.incorrect .answer-box rect{stroke:var(--ink)}
+.incorrect .answer-cross{display:block;stroke:var(--ink)}
+.word-chat:focus,.word-chat [tabindex="-1"]:focus{outline:none}
+.word-chat button:focus-visible,.hero-try:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .chat-feedback:not(:empty){margin:16px 0 0;color:var(--text);font-size:15px;line-height:1.45}
 .chat-next{margin-top:20px;padding:10px 18px;border:0;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;line-height:1.35}
 .chat-next:focus-visible{border-radius:999px}
 
-.chat-cover{position:relative;justify-self:center;display:grid;align-content:center;gap:15px;width:min(78%,288px);min-height:290px;padding:38px 21px 34px 32px;border-radius:4px 15px 15px 4px;background:linear-gradient(90deg,var(--surface) 0 7px,var(--navy) 7px 10px,var(--surface) 10px 12px,var(--navy) 12px);color:var(--cream);box-shadow:2px 3px var(--cream),3px 4px var(--soft),5px 6px var(--surface),8px 13px 22px rgba(18,27,69,.18)}
+.chat-cover{justify-self:center;display:grid;width:min(78%,288px);perspective:920px;border-radius:4px 15px 15px 4px;background:var(--cream);box-shadow:2px 3px var(--cream),3px 4px var(--soft),5px 6px var(--surface),8px 13px 22px rgba(18,27,69,.18)}
+.chat-lid{position:relative;display:grid;align-content:center;gap:15px;min-height:290px;transform-origin:left center;padding:38px 21px 34px 32px;border-radius:4px 15px 15px 4px;background:linear-gradient(90deg,var(--surface) 0 7px,var(--navy) 7px 10px,var(--surface) 10px 12px,var(--navy) 12px);color:var(--cream)}
 .chat-cover[hidden]{display:none}
-.chat-cover::before{content:"";position:absolute;right:22px;top:0;width:14px;height:27px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+.chat-lid::before{content:"";position:absolute;right:22px;top:0;width:14px;height:27px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
 .chat-cover h2{color:inherit;font:650 clamp(25px,4vw,36px)/1.08 var(--serif);text-align:left;text-wrap:pretty}
 .chat-cover .chat-brand{font:700 19px/1 var(--serif);letter-spacing:-.04em}
 .chat-words{list-style:none;padding:12px 0 0;margin:0;border-top:1px solid var(--hair-d);color:var(--soft);font:500 17px/1.5 var(--serif)}
@@ -334,21 +336,12 @@ footer a:hover{color:#fff}
 .chat-finished .chat-answer{text-align:center}
 @media(prefers-reduced-motion:no-preference){
  .word-chat .arrive{animation:chat-arrive .25s var(--ease)}
- .chat-finished .chat-question{z-index:1;transform-origin:50% calc(100% + 10px);animation:chat-fold .66s cubic-bezier(.5,0,.4,1) both}
- .chat-finished .chat-response{animation:chat-stack .66s ease-in both}
- .chat-finished .chat-cover{animation:chat-bind .48s .55s var(--ease) both}
- @keyframes chat-fold{
-   0%{visibility:visible;transform:none}
-   80%{visibility:visible;opacity:1;transform:rotateX(-165deg) scaleX(.85)}
-   100%{visibility:hidden;opacity:0;transform:rotateX(-179deg) scaleX(.78)}
- }
- @keyframes chat-stack{
-   0%,65%{visibility:visible;opacity:1;transform:none}
-   100%{visibility:hidden;opacity:0;transform:scaleX(.78) translateY(-4px)}
- }
- .chat-finished .chat-question>*{animation:chat-ink .24s ease-in both}
- @keyframes chat-ink{to{opacity:0}}
- @keyframes chat-bind{from{opacity:0;transform:translateY(12%) rotate(-3deg) scale(.92)}to{opacity:1;transform:none}}
+ .chat-finished .chat-pair{animation:chat-clear .32s ease-in-out both}
+ .chat-finished .chat-cover{animation:chat-appear .34s .12s ease-in-out both}
+ .chat-finished .chat-lid{animation:chat-close 1.05s .12s cubic-bezier(.42,0,.18,1) both}
+ @keyframes chat-clear{from{visibility:visible;opacity:1}to{visibility:hidden;opacity:0}}
+ @keyframes chat-appear{from{opacity:0}to{opacity:1}}
+ @keyframes chat-close{from{transform:rotateY(-84deg)}to{transform:rotateY(0)}}
  @keyframes chat-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
 </style>
@@ -406,12 +399,21 @@ footer a:hover{color:#fff}
       <div class="chat-response" role="group" aria-labelledby="chat-instruction">
         <p class="chat-instruction" id="chat-instruction"></p>
         <div class="chat-replies" id="chat-replies"></div>
+        <template id="chat-answer-box">
+          <svg class="answer-box" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="20" height="20" rx="4"/>
+            <path class="answer-check" d="M5.5 11.5 9.5 15.5 16.5 7"/>
+            <path class="answer-cross" d="M7 7 15 15 M15 7 7 15"/>
+          </svg>
+        </template>
       </div>
     </div>
     <div class="chat-cover" hidden>
-      <span class="chat-brand" aria-hidden="true">eloxy<span class="dot">.</span></span>
-      <h2 id="chat-summary" tabindex="-1"></h2>
-      <ul class="chat-words"></ul>
+      <div class="chat-lid">
+        <span class="chat-brand" aria-hidden="true">eloxy<span class="dot">.</span></span>
+        <h2 id="chat-summary" tabindex="-1"></h2>
+        <ul class="chat-words"></ul>
+      </div>
     </div>
   </div>
   <div class="chat-answer">
@@ -426,9 +428,8 @@ footer a:hover{color:#fff}
   <div class="rv"><div class="num">5</div><p data-t="f3">Sprachen, alle offline</p></div>
 </div>
 
-<section class="stage" id="stage">
-  <span class="mark" id="lernen" style="top:0"></span>
-  <div class="pin">
+<section class="stage" id="lernen">
+  <div class="chapter-layout" id="stage">
     <div class="copy">
       <div class="bars">
         <button type="button" aria-controls="chapter-1" aria-labelledby="chapter-title-1" aria-current="true"></button>
@@ -531,7 +532,7 @@ footer a:hover{color:#fff}
   <p class="fine" lang="en">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
 </footer>
 
-<script src="word-chat.js?v=5"></script>
+<script src="word-chat.js?v=6"></script>
 <script>
 var STORE='https://apps.apple.com/app/id6840984454';
 var LANGS=[['de','Deutsch'],['en','English'],['fr','Français'],['es','Español'],['it','Italiano']];
@@ -704,25 +705,16 @@ burger.addEventListener('click',function(){menu(!nav.classList.contains('open'))
 document.getElementById('menu').addEventListener('click',function(e){if(e.target.closest('a'))menu(false);});
 addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);langMenu(false);}});
 
-// Scroll, chapter buttons and swipes share a single position in the sticky section.
+// Click, keyboard and horizontal gestures change the chapter in place.
 var stage = document.getElementById('stage');
 (function () {
-  const panel = stage.querySelector('.pin');
   const chapters = [...stage.querySelectorAll('.ch')];
   const shots = stage.querySelectorAll('.shot');
   const buttons = [...stage.querySelectorAll('.bars button')];
   let current = -1;
-  let frame = 0;
 
-  function travel() {
-    return Math.max(1, stage.offsetHeight - panel.offsetHeight);
-  }
-
-  function syncChapter() {
-    frame = 0;
-    const progress = -stage.getBoundingClientRect().top / travel();
-    const index = Math.max(0, Math.min(chapters.length - 1, Math.floor(progress * chapters.length)));
-    if (index === current) return;
+  function goTo(index) {
+    if (index === current || !buttons[index]) return;
     current = index;
     chapters.forEach((chapter, i) => {
       const active = i === current;
@@ -732,14 +724,6 @@ var stage = document.getElementById('stage');
       shots[i].setAttribute('aria-hidden', String(!active));
       buttons[i].setAttribute('aria-current', String(active));
     });
-  }
-
-  function goTo(index) {
-    if (index === current || !buttons[index]) return;
-    const top = window.scrollY + stage.getBoundingClientRect().top;
-    // Land inside the scroll interval so rounding at a boundary cannot flip the page back.
-    window.scrollTo({top: top + travel() * (index + 0.5) / chapters.length, behavior: 'instant'});
-    syncChapter();
   }
 
   buttons.forEach((button, index) => {
@@ -755,15 +739,15 @@ var stage = document.getElementById('stage');
   });
 
   let start = null;
-  panel.addEventListener('pointerdown', event => {
+  stage.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) {
       start = null;
       return;
     }
     start = {id: event.pointerId, x: event.clientX, y: event.clientY};
   });
-  panel.addEventListener('pointercancel', () => { start = null; });
-  panel.addEventListener('pointerup', event => {
+  stage.addEventListener('pointercancel', () => { start = null; });
+  stage.addEventListener('pointerup', event => {
     if (!start || event.pointerId !== start.id) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
@@ -772,33 +756,26 @@ var stage = document.getElementById('stage');
       goTo(current + (dx < 0 ? 1 : -1));
     }
   });
-  panel.querySelectorAll('img').forEach(image => { image.draggable = false; });
+  stage.querySelectorAll('img').forEach(image => { image.draggable = false; });
 
   // Trackpads send a stream of wheel events, including momentum after the fingers lift.
   let wheelDistance = 0;
   let wheelTurned = false;
   let wheelEnd;
-  panel.addEventListener('wheel', event => {
+  stage.addEventListener('wheel', event => {
     if (event.ctrlKey || !event.deltaX || Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.4) return;
-    if (event.cancelable) event.preventDefault();
     clearTimeout(wheelEnd);
     wheelEnd = setTimeout(() => { wheelDistance = 0; wheelTurned = false; }, 180);
     if (wheelTurned) return;
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? panel.clientWidth : 1;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientWidth : 1;
     wheelDistance += event.deltaX * unit;
     if (Math.abs(wheelDistance) >= 44) {
       goTo(current + Math.sign(wheelDistance));
       wheelTurned = true;
     }
-  }, {passive: false});
+  }, {passive: true});
 
-  function scheduleSync() {
-    if (!frame) frame = requestAnimationFrame(syncChapter);
-  }
-  window.addEventListener('scroll', scheduleSync, {passive: true});
-  window.addEventListener('resize', scheduleSync);
-  window.addEventListener('pageshow', scheduleSync);
-  syncChapter();
+  goTo(0);
 })();
 
 // Campaign tag from ads (?ct=…): App Store links carry pt + ct, so App Store Connect counts downloads per campaign.
@@ -816,7 +793,7 @@ if('IntersectionObserver' in window){
   // so the top bar's „App laden“ takes over the download there.
   var bar=document.getElementById('getbar'),dock=document.getElementById('dock'),seen=new Set(),staged=false;
   function getPoints(){bar.classList.toggle('show',seen.size===0&&!staged);dock.classList.toggle('show',seen.size===0&&!staged);nav.classList.toggle('staged',staged);}
-  new IntersectionObserver(function(es){staged=es[0].isIntersecting;getPoints();},{rootMargin:'-50% 0px -50% 0px'}).observe(stage);
+  new IntersectionObserver(function(es){staged=es[0].isIntersecting;getPoints();}).observe(stage);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target);});getPoints();});
   // Keep the floating download controls clear of the exercise and its answers.
   document.querySelectorAll('main .badge, #wortprobe').forEach(function(b){io.observe(b);});
