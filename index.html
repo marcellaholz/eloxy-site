@@ -161,12 +161,15 @@ p{margin:0}
   .stage .phone{width:clamp(150px,min(26vw,35svh),300px)}
 }
 
-/* Five languages: typography only, each name in its own language. */
+/* Language choices use the editorial typeface and stay readable when the list wraps. */
 .langs-band{padding:88px 0 96px;text-align:center}
 .langs-band .lead{max-width:34em;margin-left:auto;margin-right:auto}
-.words{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;max-width:900px;margin:40px auto 0;padding:0;list-style:none}
-.word{font-size:clamp(30px,8.4vw,64px);line-height:1.15;font-weight:600}
-.words li:nth-child(even) .word{color:var(--muted)}
+.langs-band .kicker{margin:32px 0 8px}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;max-width:900px;margin:0 auto;padding:0;list-style:none}
+.word{display:block;min-height:44px;padding:3px 2px 8px;background:transparent;border:0;cursor:pointer;color:var(--muted);font-size:clamp(30px,8.4vw,64px);line-height:1.15;font-weight:600}
+.word:hover,.word:focus-visible,.word[aria-current=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
+.word[aria-current=true]{text-decoration-color:var(--pink-ink)}
+.word:focus-visible{outline:2px solid var(--ink)}
 
 /* Four tiles for the features around the lessons. */
 .more{padding:80px 0 88px;border-top:1px solid var(--hair);text-align:center}
@@ -471,15 +474,15 @@ footer a:hover{color:#fff}
 
 <section class="langs-band" id="sprachen">
   <div class="wrap">
-    <p class="kicker rv" data-t="l.k">Fünf Sprachen</p>
     <h2 class="rv" data-t="l.h">Dein Wortschatz in fünf&nbsp;Sprachen.</h2>
     <p class="lead rv" data-t="l.p">Für die Sprachen, die du schon sprichst. Jede Sprache hat eigene Themen und merkt sich deinen Lernstand.</p>
-    <ul class="words">
-      <li class="rv" style="--i:0"><span class="word" lang="de">Deutsch</span></li>
-      <li class="rv" style="--i:1"><span class="word" lang="en">English</span></li>
-      <li class="rv" style="--i:2"><span class="word" lang="fr">Français</span></li>
-      <li class="rv" style="--i:3"><span class="word" lang="es">Español</span></li>
-      <li class="rv" style="--i:4"><span class="word" lang="it">Italiano</span></li>
+    <p class="kicker rv" id="website-language" data-t="l.k">Website-Sprache wählen</p>
+    <ul class="words" aria-labelledby="website-language">
+      <li class="rv" style="--i:0"><button type="button" class="word" lang="de" data-l="de">Deutsch</button></li>
+      <li class="rv" style="--i:1"><button type="button" class="word" lang="en" data-l="en">English</button></li>
+      <li class="rv" style="--i:2"><button type="button" class="word" lang="fr" data-l="fr">Français</button></li>
+      <li class="rv" style="--i:3"><button type="button" class="word" lang="es" data-l="es">Español</button></li>
+      <li class="rv" style="--i:4"><button type="button" class="word" lang="it" data-l="it">Italiano</button></li>
     </ul>
   </div>
 </section>
@@ -489,8 +492,8 @@ footer a:hover{color:#fff}
     <p class="kicker rv" data-t="t.k">Dranbleiben, ohne Stress</p>
     <h2 class="rv" data-t="t.h">Jeden Tag ein Stück weiter.</h2>
     <div class="grid">
-      <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><h3 data-t="t1.h">Deine Erinnerung</h3><p data-t="t1.p">Eine Erinnerung am Tag, zu der Uhrzeit, die dir passt.</p></div>
-      <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.2-4 2.4-5.2.3 1.8 1.2 2.7 2.1 3.2C12 9 11.5 6 12 3z"/></svg><h3 data-t="t2.h">Serie und Serienschutz</h3><p data-t="t2.p">Deine Serie zählt die Tage in Folge. Der Serienschutz fängt einen verpassten Tag auf.</p></div>
+      <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><h3 data-t="t1.h">Deine Erinnerung</h3><p data-t="t1.p">Wähle die Uhrzeit, zu der du ans Lernen erinnert werden möchtest.</p></div>
+      <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.2-4 2.4-5.2.3 1.8 1.2 2.7 2.1 3.2C12 9 11.5 6 12 3z"/></svg><h3 data-t="t2.h">Deine Lernserie</h3><p data-t="t2.p">Jeder Lerntag zählt. Verpasst du einen Tag, bleibt deine Serie mit einem verfügbaren Serienschutz erhalten.</p></div>
       <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg><h3>Widget</h3><p data-t="t3.p">Wörter aus deinem Lernstand und deine Serie direkt auf dem Homescreen.</p></div>
       <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3 data-t="t4.h">Privat und offline</h3><p data-t="t4.p">Dein Lernstand bleibt auf deinem iPhone. Eloxy funktioniert auch ohne Internet.</p></div>
     </div>
@@ -561,10 +564,10 @@ en:{
   'c3.k':'28 topics','c3.h':'What interests you?','c3.p':'Choose up to three topics for each language, from law and business to philosophy. Add idioms and quotes if you like.',
   'c4.k':'Your bookshelf','c4.h':'Watch your vocabulary grow.','c4.p':'Eloxy brings each word back just before you would forget it. Each chapter you complete adds a book to your shelf.',
   'a.kontext':'Exercise: work out a word’s meaning from the sentence','a.zitat':'Exercise: who said this quote?','a.themen':'Topic picker with quotes, idioms, everyday life and business','a.regal':'Bookshelf: one book for each completed chapter',
-  'l.k':'Five languages','l.h':'Your vocabulary in five&nbsp;languages.','l.p':'For the languages you already speak. Each one has its own topics and keeps its own progress.',
+  'l.k':'Choose the website language','l.h':'Your vocabulary in five&nbsp;languages.','l.p':'For the languages you already speak. Each one has its own topics and keeps its own progress.',
   't.k':'A habit without the pressure','t.h':'A little further every day.',
-  't1.h':'Your reminder','t1.p':'One reminder a day, at the time that suits you.',
-  't2.h':'Streak and streak freeze','t2.p':'Your streak counts the days in a row. A streak freeze covers a missed day.',
+  't1.h':'Your reminder','t1.p':'Choose when you’d like a reminder to practise.',
+  't2.h':'Your learning streak','t2.p':'See how many days in a row you’ve practised. If you miss a day, an available streak freeze keeps your streak going.',
   't3.p':'Words from your learning history and your streak, right on your Home Screen.',
   't4.h':'Private and offline','t4.p':'Your progress stays on your iPhone, and Eloxy works without an internet connection.',
   'end.h':'What will your<br>next word be?','end.p':'Free, with no ads and no in-app purchases.','end.req':'For iPhone with iOS 18 or later.',
@@ -587,10 +590,10 @@ fr:{
   'c3.k':'28 thèmes','c3.h':'Qu’est-ce qui t’intéresse&nbsp;?','c3.p':'Choisis jusqu’à trois thèmes par langue, du droit à la philosophie en passant par l’économie. Ajoute les expressions et les citations si tu le souhaites.',
   'c4.k':'Ta bibliothèque','c4.h':'Tes progrès en un coup d’œil.','c4.p':'Eloxy te repropose chaque mot juste avant que tu ne l’oublies. Chaque chapitre terminé ajoute un livre à ta bibliothèque.',
   'a.kontext':'Exercice : déduire le sens d’un mot à partir de la phrase','a.zitat':'Exercice : qui est l’auteur de cette citation ?','a.themen':'Choix des thèmes : citations, expressions, vie quotidienne, business','a.regal':'Bibliothèque : un livre par chapitre terminé',
-  'l.k':'Cinq langues','l.h':'Tes mots en cinq&nbsp;langues.','l.p':'Pour les langues que tu parles déjà. Chacune a ses propres thèmes et garde ta progression.',
+  'l.k':'Choisir la langue du site','l.h':'Tes mots en cinq&nbsp;langues.','l.p':'Pour les langues que tu parles déjà. Chacune a ses propres thèmes et garde ta progression.',
   't.k':'Une habitude, sans pression','t.h':'Un peu plus loin chaque jour.',
-  't1.h':'Ton rappel','t1.p':'Un rappel par jour, à l’heure qui te convient.',
-  't2.h':'Série et joker','t2.p':'Ta série compte les jours d’affilée. Un joker de série couvre un jour manqué.',
+  't1.h':'Ton rappel','t1.p':'Choisis l’heure à laquelle tu souhaites recevoir ton rappel.',
+  't2.h':'Ta série','t2.p':'Suis tes jours de pratique consécutifs. Si tu manques un jour et qu’il te reste un joker, ta série continue.',
   't3.p':'Des mots de ton parcours et ta série, directement sur l’écran d’accueil.',
   't4.h':'Privé et hors ligne','t4.p':'Ta progression reste sur ton iPhone, et Eloxy fonctionne même sans connexion.',
   'end.h':'Quel sera ton<br>prochain mot&nbsp;?','end.p':'Gratuit, sans publicité ni achat intégré.','end.req':'Pour iPhone avec iOS 18 ou version ultérieure.',
@@ -613,10 +616,10 @@ es:{
   'c3.k':'28 temas','c3.h':'¿Qué te interesa?','c3.p':'Elige hasta tres temas por idioma, del derecho a la filosofía pasando por la economía. Añade expresiones y citas si te interesan.',
   'c4.k':'Tu estantería','c4.h':'Así crece tu vocabulario.','c4.p':'Eloxy repasa cada palabra justo antes de que la olvides. Cada capítulo que completas añade un libro a tu estantería.',
   'a.kontext':'Ejercicio: deducir el significado de una palabra por la frase','a.zitat':'Ejercicio: ¿quién dijo esta cita?','a.themen':'Selección de temas: citas, expresiones, vida cotidiana y negocios','a.regal':'Estantería: un libro por cada capítulo completado',
-  'l.k':'Cinco idiomas','l.h':'Tus palabras en cinco&nbsp;idiomas.','l.p':'Para los idiomas que ya hablas. Cada uno tiene sus propios temas y guarda tu progreso.',
+  'l.k':'Elige el idioma del sitio','l.h':'Tus palabras en cinco&nbsp;idiomas.','l.p':'Para los idiomas que ya hablas. Cada uno tiene sus propios temas y guarda tu progreso.',
   't.k':'Constancia sin estrés','t.h':'Un poco más cada día.',
-  't1.h':'Tu recordatorio','t1.p':'Un recordatorio al día, a la hora que prefieras.',
-  't2.h':'Racha y protector','t2.p':'Tu racha cuenta los días seguidos. Un protector la mantiene si te saltas un día.',
+  't1.h':'Tu recordatorio','t1.p':'Elige a qué hora quieres recibir el recordatorio para practicar.',
+  't2.h':'Tu racha','t2.p':'Mira cuántos días seguidos has practicado. Si te saltas un día y te queda un protector, mantienes la racha.',
   't3.p':'Palabras de tu aprendizaje y tu racha, directamente en la pantalla de inicio.',
   't4.h':'Privado y sin conexión','t4.p':'Tu progreso se queda en tu iPhone, y Eloxy funciona también sin internet.',
   'end.h':'¿Cuál será tu<br>próxima palabra?','end.p':'Gratis, sin anuncios ni compras integradas.','end.req':'Para iPhone con iOS 18 o posterior.',
@@ -639,10 +642,10 @@ it:{
   'c3.k':'28 argomenti','c3.h':'Che cosa ti incuriosisce?','c3.p':'Scegli fino a tre argomenti per lingua, dal diritto alla filosofia passando per l’economia. Se vuoi, aggiungi modi di dire e citazioni.',
   'c4.k':'La tua libreria','c4.h':'I tuoi progressi a colpo d’occhio.','c4.p':'Eloxy ti ripropone ogni parola poco prima che tu la dimentichi. Ogni capitolo completato aggiunge un libro alla tua libreria.',
   'a.kontext':'Esercizio: dedurre il significato di una parola dalla frase','a.zitat':'Esercizio: chi ha detto questa citazione?','a.themen':'Scelta degli argomenti: citazioni, modi di dire, vita quotidiana e business','a.regal':'Libreria: un libro per ogni capitolo completato',
-  'l.k':'Cinque lingue','l.h':'Le tue parole in cinque&nbsp;lingue.','l.p':'Per le lingue che già parli. Ognuna ha i suoi argomenti e ricorda i tuoi progressi.',
+  'l.k':'Scegli la lingua del sito','l.h':'Le tue parole in cinque&nbsp;lingue.','l.p':'Per le lingue che già parli. Ognuna ha i suoi argomenti e ricorda i tuoi progressi.',
   't.k':'Costanza senza stress','t.h':'Ogni giorno un passo avanti.',
-  't1.h':'Il tuo promemoria','t1.p':'Un promemoria al giorno, all’ora che preferisci.',
-  't2.h':'Serie e protezione','t2.p':'La tua serie conta i giorni consecutivi. Una protezione della serie copre un giorno saltato.',
+  't1.h':'Il tuo promemoria','t1.p':'Scegli a che ora vuoi ricevere il promemoria per esercitarti.',
+  't2.h':'La tua serie','t2.p':'Scopri per quanti giorni di fila ti sei esercitato. Se salti un giorno e hai una protezione disponibile, la serie continua.',
   't3.p':'Parole dal tuo percorso e la tua serie, direttamente nella schermata Home.',
   't4.h':'Privato e offline','t4.p':'I tuoi progressi restano sul tuo iPhone, ed Eloxy funziona anche senza internet.',
   'end.h':'Quale sarà la tua<br>prossima parola?','end.p':'Gratis, senza pubblicità né acquisti in-app.','end.req':'Per iPhone con iOS 18 o versioni successive.',
@@ -694,7 +697,18 @@ function langMenu(open){langBox.classList.toggle('open',open);langBtn.setAttribu
 langBtn.addEventListener('click',function(e){e.stopPropagation();langMenu(!langBox.classList.contains('open'));});
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-l]');
-  if(b){try{localStorage.setItem('eloxy-lang',b.dataset.l);}catch(x){}setLang(b.dataset.l);menu(false);}
+  if(b){
+    var language=b.dataset.l;
+    var url=new URL(location.href);
+    url.searchParams.set('lang',language);
+    history.replaceState(history.state,'',url);
+    try{localStorage.setItem('eloxy-lang',language);}catch(x){}
+    setLang(language);
+    if(langBox.contains(b))langBtn.focus({preventScroll:true});
+    if(document.getElementById('menulangs').contains(b))burger.focus({preventScroll:true});
+    langMenu(false);
+    menu(false);
+  }
   if(!e.target.closest('#lang'))langMenu(false);
 });
 
