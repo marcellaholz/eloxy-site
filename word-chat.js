@@ -111,7 +111,7 @@ const showWordChat = (() => {
       button.type = 'button';
       button.className = 'chat-reply';
       button.textContent = meaning;
-      button.onclick = () => {
+      button.onclick = event => {
         for (const reply of replies.children) reply.disabled = true;
         replies.children[correct].classList.add('correct');
         if (i !== correct) button.classList.add('incorrect');
@@ -119,7 +119,7 @@ const showWordChat = (() => {
         feedback.textContent = result + ' ' + explanation;
         feedback.classList.add('arrive');
         next.hidden = false;
-        next.focus({preventScroll: true});
+        if (event.detail === 0) next.focus({preventScroll: true});
       };
       replies.append(button);
     });

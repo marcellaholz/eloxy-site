@@ -1,6 +1,6 @@
 /* Support- und Rechtsseiten auf eloxy.torchtechnology.de, im Look der Startseite (Papier, Tinte, Serifen).
    Das HTML kommt unverändert aus Website/eloxy, nur die Pfade schreibt build.sh um. */
-@font-face{font-family:"Source Serif";font-weight:200 900;font-display:swap;src:url(/fonts/SourceSerif4.woff2) format("woff2")}
+@font-face{font-family:"Source Serif";font-weight:200 900;font-display:swap;src:url(fonts/SourceSerif4.woff2) format("woff2")}
 :root{
   color-scheme:light;
   --paper:#F6F3EC;--ink:#121B45;--text:#2E3658;--muted:#5C678F;--hair:rgba(18,27,69,.13);--pink:#F47CB4;--pink-ink:#C2457C;
@@ -16,7 +16,7 @@ body{margin:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 header,main,footer{width:min(calc(100% - 2*max(20px,env(safe-area-inset-left))),42rem);margin-inline:auto}
 header{padding-block:calc(1.25rem + env(safe-area-inset-top)) 1rem;border-bottom:1px solid var(--hair)}
 .brand{display:inline-flex;align-items:center;gap:.55rem;font:700 1.6rem/1 var(--serif);letter-spacing:-.04em;color:var(--ink);text-decoration:none;text-transform:lowercase}
-.brand:before{content:"";width:28px;height:28px;background:url(/img/favicon.svg) center/contain no-repeat}
+.brand:before{content:"";width:28px;height:28px;background:url(img/favicon.svg) center/contain no-repeat}
 nav{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:.9rem}
 nav a{padding-block:.45rem;font-size:.95rem;color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--ink)}
