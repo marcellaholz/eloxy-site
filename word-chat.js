@@ -1,23 +1,27 @@
 const showWordChat = (() => {
-  // Sample sentences come from the corresponding Eloxy word catalogue (topic: everyday language).
+  // The German demo uses everyday examples. The other editions use their local Eloxy word catalogue.
   const editions = {
     de: {
       topic: "Wort im Kontext",
       instruction: "Welche Bedeutung passt?",
       next: "Nächste Übung →",
+      finish: "Runde abschließen",
+      summary: "Deine drei Wörter",
       again: "Wiederholen",
       yes: "Richtig.",
       correction: "Richtig ist „{}“.",
       rounds: [
-        ["Der Weg war weit, {} kamen alle pünktlich.", "gleichwohl", ["deshalb", "trotzdem", "inzwischen"], 1, "„Gleichwohl“ leitet einen Gegensatz ein. Trotz des weiten Weges waren alle pünktlich."],
-        ["Der kleine Garten ist ihr {} nach einem langen Arbeitstag.", "Refugium", ["Treffpunkt", "Arbeitsplatz", "Rückzugsort"], 2, "Ein Refugium ist ein geschützter Ort, an den man sich zurückziehen kann."],
-        ["Sie gab ihren Fehler {} zu.", "unumwunden", ["ohne Umschweife", "unter Vorbehalt", "auf Nachfrage"], 0, "Wer etwas unumwunden zugibt, spricht es offen und direkt aus."],
+        ["Als der Zug ausfiel, blieb Mara {} und suchte die nächste Verbindung.", "gelassen", ["gleichgültig", "ruhig", "unentschlossen"], 1, "Mara bleibt ruhig, obwohl ihr Plan durcheinandergerät. Sie nimmt die Sache gelassen."],
+        ["Auf dem Heimweg entschieden wir uns {}, noch im See schwimmen zu gehen.", "spontan", ["wie vereinbart", "aus Gewohnheit", "ohne vorherigen Plan"], 2, "Die Idee entsteht erst unterwegs. Eine spontane Entscheidung fasst man aus dem Moment heraus."],
+        ["Dein Vergleich ist {}. Er beschreibt genau, wie sich das anfühlt.", "treffend", ["genau passend", "sehr ausführlich", "leicht verständlich"], 0, "Ein treffender Vergleich bringt etwas auf den Punkt."],
       ]
     },
     en: {
       topic: "Word in context",
       instruction: "Which meaning fits?",
       next: "Next exercise →",
+      finish: "Finish the round",
+      summary: "Your three words",
       again: "Try again",
       yes: "Correct.",
       correction: "The correct answer is “{}”.",
@@ -31,6 +35,8 @@ const showWordChat = (() => {
       topic: "Un mot en contexte",
       instruction: "Quel sens convient ici ?",
       next: "Exercice suivant →",
+      finish: "Terminer la série",
+      summary: "Tes trois mots",
       again: "Recommencer",
       yes: "Exact.",
       correction: "La bonne réponse est « {} ».",
@@ -44,6 +50,8 @@ const showWordChat = (() => {
       topic: "Palabra en contexto",
       instruction: "¿Qué significado encaja?",
       next: "Siguiente ejercicio →",
+      finish: "Terminar la ronda",
+      summary: "Tus tres palabras",
       again: "Repetir",
       yes: "Correcto.",
       correction: "La respuesta correcta es «{}».",
@@ -57,6 +65,8 @@ const showWordChat = (() => {
       topic: "Una parola nel contesto",
       instruction: "Quale significato è corretto?",
       next: "Esercizio successivo →",
+      finish: "Concludi la sessione",
+      summary: "Le tue tre parole",
       again: "Ricomincia",
       yes: "Esatto.",
       correction: "La risposta corretta è «{}».",
@@ -73,10 +83,17 @@ const showWordChat = (() => {
   const replies = document.getElementById('chat-replies');
   const feedback = document.getElementById('chat-feedback');
   const next = document.getElementById('chat-next');
+  const pair = chat.querySelector('.chat-pair');
+  const cover = chat.querySelector('.chat-cover');
+  const summary = document.getElementById('chat-summary');
   let edition;
   let index;
 
   function render() {
+    chat.classList.remove('chat-finished');
+    pair.inert = false;
+    cover.hidden = true;
+    chat.setAttribute('aria-labelledby', 'chat-prompt');
     const [sentence, word, meanings, correct, explanation] = edition.rounds[index];
     document.getElementById('chat-count').textContent = (index + 1) + ' / ' + edition.rounds.length;
     const [before, after] = sentence.split('{}');
@@ -86,7 +103,7 @@ const showWordChat = (() => {
     feedback.textContent = '';
     feedback.classList.remove('arrive');
     next.hidden = true;
-    next.textContent = index === edition.rounds.length - 1 ? edition.again : edition.next;
+    next.textContent = index === edition.rounds.length - 1 ? edition.finish : edition.next;
     replies.replaceChildren();
 
     meanings.forEach((meaning, i) => {
@@ -109,7 +126,26 @@ const showWordChat = (() => {
   }
 
   next.onclick = () => {
-    index = (index + 1) % edition.rounds.length;
+    if (!cover.hidden) {
+      index = 0;
+    } else if (index === edition.rounds.length - 1) {
+      summary.textContent = edition.summary;
+      cover.querySelector('ul').replaceChildren(...edition.rounds.map(round => {
+        const word = document.createElement('li');
+        word.textContent = round[1];
+        return word;
+      }));
+      feedback.textContent = '';
+      next.textContent = edition.again;
+      pair.inert = true;
+      cover.hidden = false;
+      chat.setAttribute('aria-labelledby', 'chat-summary');
+      chat.classList.add('chat-finished');
+      summary.focus();
+      return;
+    } else {
+      index += 1;
+    }
     render();
     prompt.focus();
   };
